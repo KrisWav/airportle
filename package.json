@@ -16,6 +16,7 @@
     "data:airports": "node scripts/build-airports.mjs"
   },
   "dependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
