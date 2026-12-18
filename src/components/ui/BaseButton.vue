@@ -1,5 +1,4 @@
 <script setup lang="ts">
-/** Button from the wireframe: Primary (filled) / Secondary (outlined) / Icon (square). */
 withDefaults(defineProps<{ variant?: 'primary' | 'secondary' | 'icon'; type?: 'button' | 'submit' }>(), {
   variant: 'secondary',
   type: 'button',

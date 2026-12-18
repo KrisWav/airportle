@@ -1,5 +1,4 @@
 <script setup lang="ts">
-/** Bordered card with a small uppercase title – used by every side-panel section. */
 defineProps<{ title?: string }>()
 </script>
 

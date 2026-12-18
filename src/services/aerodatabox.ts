@@ -51,7 +51,7 @@ function mapDeparture(d: ApiDeparture): Departure {
 
 async function fetchWindow(iata: string, date: DateString, from: string, to: string): Promise<Departure[]> {
   const key = import.meta.env.VITE_RAPIDAPI_KEY
-  if (!key) throw new Error('Missing VITE_RAPIDAPI_KEY – see .env.example')
+  if (!key) throw new Error('Missing VITE_RAPIDAPI_KEY')
 
   const params = new URLSearchParams({
     direction: 'Departure',
@@ -73,7 +73,6 @@ async function fetchWindow(iata: string, date: DateString, from: string, to: str
   return (data.departures ?? []).map(mapDeparture)
 }
 
-/** All departures for the day's board windows, merged and sorted by time. */
 export async function fetchDepartures(iata: string, date: DateString): Promise<Departure[]> {
   const results = await Promise.all(BOARD_WINDOWS.map(([from, to]) => fetchWindow(iata, date, from, to)))
   return results.flat().sort((a, b) => a.time.localeCompare(b.time))

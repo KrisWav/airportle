@@ -40,5 +40,3 @@ const trimmedCountries = countries.map((c) => ({ code: c.code, name: c.name }))
 await mkdir(OUT_DIR, { recursive: true })
 await writeFile(new URL('airports.csv', OUT_DIR), Papa.unparse(trimmedAirports) + '\n')
 await writeFile(new URL('countries.csv', OUT_DIR), Papa.unparse(trimmedCountries) + '\n')
-
-console.log(`Wrote ${trimmedAirports.length} airports and ${trimmedCountries.length} countries to public/data/`)

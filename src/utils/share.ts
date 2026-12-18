@@ -10,7 +10,6 @@ export function closenessSquare(closeness: number): string {
   return '⬜'
 }
 
-/** "Airportle #12 · 4/6\n⬜🟧🟨🟩" */
 export function buildShareText(date: DateString, guesses: Guess[], status: GameStatus): string {
   const score = status === 'won' ? guesses.length : 'X'
   const squares = guesses.map((g) => closenessSquare(g.closeness)).join('')

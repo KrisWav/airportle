@@ -42,7 +42,6 @@ export async function fetchAirports(): Promise<Airport[]> {
   }))
 }
 
-/** Map of ISO country code → country name. */
 export async function fetchCountries(): Promise<Map<string, string>> {
   const rows = await fetchCsv<CountryRow>('countries.csv')
   return new Map(rows.map((r) => [r.code, r.name]))
