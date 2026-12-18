@@ -13,7 +13,8 @@
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
     "format": "prettier --write --experimental-cli src/",
-    "data:airports": "node scripts/build-airports.mjs"
+    "data:airports": "node scripts/build-airports.mjs",
+    "build:eso": "run-p type-check \"build-only -- --base=/~zahk01/sp2/\""
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",

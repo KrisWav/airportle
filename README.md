@@ -81,11 +81,34 @@ The app runs at http://localhost:5173.
 |---|---|
 | `npm run dev` | Start the dev server with hot reload |
 | `npm run build` | Type-check and build for production into `dist/` |
+| `npm run build:eso` | Same, but for https://eso.vse.cz/~zahk01/sp2/ |
 | `npm run preview` | Serve the production build locally |
 | `npm run type-check` | Check TypeScript types |
 | `npm run lint` | Run oxlint and ESLint (with autofix) |
 | `npm run format` | Format `src/` with Prettier |
 | `npm run data:airports` | Download OurAirports data and rebuild `public/data/*.csv` |
+
+## Deploy to eso.vse.cz
+
+The app is hosted at **https://eso.vse.cz/~zahk01/sp2/**.
+
+1. Build with the `/~zahk01/sp2/` base path:
+
+   ```sh
+   npm run build:eso
+   ```
+
+   The API key from `.env` is built into the files in `dist/`.
+
+2. Upload the **contents** of `dist/` (including the hidden `.htaccess`) to `public_html/sp2` on the server:
+
+   ```sh
+   scp -r dist/. zahk01@eso.vse.cz:public_html/sp2/
+   ```
+
+   Use `dist/.`, not `dist/*`: the `*` pattern skips hidden files, so `.htaccess` would not be uploaded.
+
+`public/.htaccess` sends every URL that isn't a real file to `index.html`, so links like `/~zahk01/sp2/day/2026-12-05` and page refreshes work with Vue Router. If you deploy to a different folder, change `RewriteBase` in `public/.htaccess` and the `--base` in the `build:eso` script.
 
 ## How it works
 

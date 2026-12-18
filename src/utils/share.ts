@@ -13,7 +13,7 @@ export function closenessSquare(closeness: number): string {
 export function buildShareText(date: DateString, guesses: Guess[], status: GameStatus): string {
   const score = status === 'won' ? guesses.length : 'X'
   const squares = guesses.map((g) => closenessSquare(g.closeness)).join('')
-  return `${APP_NAME} #${gameNumber(date)} · ${score}/${MAX_GUESSES}\n${squares}\n${location.origin}`
+  return `${APP_NAME} #${gameNumber(date)} · ${score}/${MAX_GUESSES}\n${squares}\n${location.origin}${import.meta.env.BASE_URL}`
 }
 
 export async function copyToClipboard(text: string): Promise<boolean> {
