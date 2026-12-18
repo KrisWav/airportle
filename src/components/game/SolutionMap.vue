@@ -64,9 +64,10 @@ onUnmounted(() => map?.remove())
   border: 1.5px solid #171717;
   border-radius: 9999px;
   background: #fff;
-  font: 600 11px/1 system-ui, sans-serif;
+  font: 600 11px/1 var(--font-sans);
 }
 .map-pin--answer {
-  background: #171717;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
 }
 </style>

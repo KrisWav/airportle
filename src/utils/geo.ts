@@ -29,12 +29,6 @@ export function bearingDeg(a: LatLon, b: LatLon): number {
   return (toDeg(Math.atan2(y, x)) + 360) % 360
 }
 
-const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'] as const
-
-export function bearingArrow(deg: number): string {
-  return ARROWS[Math.round(deg / 45) % 8]!
-}
-
 /** 100 % = same place, 0 % = opposite side of the planet. */
 export function closenessPercent(km: number): number {
   return Math.round(Math.max(0, 1 - km / MAX_DISTANCE_KM) * 100)

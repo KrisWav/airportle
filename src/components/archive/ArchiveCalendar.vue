@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons'
 import BaseButton from '@/components/ui/BaseButton.vue'
 import { START_DATE } from '@/config'
 import { useStatsStore } from '@/stores/stats'
@@ -32,9 +34,13 @@ function stateOf(date: DateString): ArchiveDayState {
 <template>
   <div class="mb-5 flex items-center gap-3">
     <h1 class="flex-1 text-3xl font-bold">Archive</h1>
-    <BaseButton aria-label="Previous month" :disabled="!canGoBack" @click="$emit('prev')">‹</BaseButton>
+    <BaseButton aria-label="Previous month" :disabled="!canGoBack" @click="$emit('prev')">
+      <FontAwesomeIcon :icon="faChevronLeft" />
+    </BaseButton>
     <span class="w-36 text-center font-medium">{{ title }}</span>
-    <BaseButton aria-label="Next month" :disabled="!canGoForward" @click="$emit('next')">›</BaseButton>
+    <BaseButton aria-label="Next month" :disabled="!canGoForward" @click="$emit('next')">
+      <FontAwesomeIcon :icon="faChevronRight" />
+    </BaseButton>
   </div>
 
   <div class="grid grid-cols-7 gap-1.5 sm:gap-3">

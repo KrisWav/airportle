@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, useTemplateRef } from 'vue'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import BaseButton from './BaseButton.vue'
 
 defineProps<{ title: string }>()
@@ -32,7 +34,9 @@ onUnmounted(() => document.removeEventListener('keydown', onKeydown))
       >
         <header class="mb-5 flex items-center">
           <h2 class="flex-1 text-xl font-bold">{{ title }}</h2>
-          <BaseButton variant="icon" aria-label="Close" @click="emit('close')">✕</BaseButton>
+          <BaseButton variant="icon" aria-label="Close" @click="emit('close')">
+            <FontAwesomeIcon :icon="faXmark" />
+          </BaseButton>
         </header>
         <slot />
       </div>

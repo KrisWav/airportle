@@ -10,7 +10,7 @@ defineProps<{ used: number }>()
       v-for="i in MAX_GUESSES"
       :key="i"
       class="size-3.5 rounded-sm border border-neutral-900"
-      :class="i <= used ? 'border-neutral-400 bg-neutral-400' : ''"
+      :class="i <= used ? 'border-primary bg-primary' : ''"
     />
   </div>
 </template>

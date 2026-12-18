@@ -16,6 +16,10 @@
     "data:airports": "node scripts/build-airports.mjs"
   },
   "dependencies": {
+    "@fontsource/poppins": "^5.3.1",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/vue-fontawesome": "^3.3.3",
     "fuse.js": "^7.1.0",
     "leaflet": "^1.9.4",
     "papaparse": "^5.5.3",

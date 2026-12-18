@@ -46,7 +46,7 @@ function onKeydown(e: KeyboardEvent) {
       aria-controls="airport-suggestions"
       placeholder="Airport, city or IATA code"
       :disabled="disabled"
-      class="h-10 w-full rounded-md border border-neutral-900 px-3 text-sm outline-none focus:ring-2 focus:ring-neutral-400"
+      class="h-10 w-full rounded-md border border-neutral-900 px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/30"
       @input="(open = true), (active = 0)"
       @keydown="onKeydown"
       @blur="open = false"
