@@ -12,9 +12,13 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "data:airports": "node scripts/build-airports.mjs"
   },
   "dependencies": {
+    "fuse.js": "^7.1.0",
+    "leaflet": "^1.9.4",
+    "papaparse": "^5.5.3",
     "pinia": "^4.0.3",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
@@ -22,7 +26,9 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/node24": "^24.0.5",
+    "@types/leaflet": "^1.9.20",
     "@types/node": "^24.13.4",
+    "@types/papaparse": "^5.3.16",
     "@vitejs/plugin-vue": "^6.0.8",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",

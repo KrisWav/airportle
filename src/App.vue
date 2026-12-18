@@ -1,11 +1,25 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { onMounted } from 'vue'
+import AppHeader from '@/components/layout/AppHeader.vue'
+import HowToPlayModal from '@/components/modals/HowToPlayModal.vue'
+import StatsModal from '@/components/modals/StatsModal.vue'
+import { useAirportsStore } from '@/stores/airports'
+import { useUiStore } from '@/stores/ui'
+
+const airports = useAirportsStore()
+const ui = useUiStore()
+
+onMounted(() => airports.load())
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
-</template>
+  <div class="mx-auto max-w-[1440px] px-4 pb-8 md:px-12">
+    <AppHeader />
+    <main>
+      <RouterView />
+    </main>
+  </div>
 
-<style scoped></style>
+  <HowToPlayModal v-if="ui.openModal === 'help'" @close="ui.close" />
+  <StatsModal v-if="ui.openModal === 'stats'" @close="ui.close" />
+</template>

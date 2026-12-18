@@ -1,1 +1,10 @@
-@import "tailwindcss";
+@import 'leaflet/dist/leaflet.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  @apply bg-white text-neutral-900 antialiased;
+}
