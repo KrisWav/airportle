@@ -50,7 +50,7 @@ Requires **Node.js 22.18+ or 24.12+**.
 
 ```sh
 npm install
-cp .env.example .env.local   # then add your RapidAPI key
+cp .env.example .env   # then add your RapidAPI key
 npm run dev
 ```
 
@@ -59,13 +59,19 @@ The app runs at http://localhost:5173.
 ### API key
 
 1. Create a free account on [RapidAPI](https://rapidapi.com/) and subscribe to the **AeroDataBox** API (free tier).
-2. Put the key into `.env.local`:
+2. Copy `.env.example` to `.env`:
+
+   ```sh
+   cp .env.example .env
+   ```
+
+3. Put the key into `.env`:
 
    ```
    VITE_RAPIDAPI_KEY=your-key-here
    ```
 
-`.env.local` is git-ignored. Without a key, the game still works, but the departure board shows an error.
+`.env` is git-ignored, so the key is never committed. Without a key, the game still works, but the departure board shows an error.
 
 > **Note:** `VITE_` variables are built into the browser code, so the key is visible to anyone using the app. That's fine for a free-tier key in a school project, but don't use a paid key this way.
 
