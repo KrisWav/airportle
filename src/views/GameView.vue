@@ -24,7 +24,8 @@ watch(currentDate, (d) => game.start(d), { immediate: true })
 <template>
   <ResultBanner v-if="game.isOver" class="mb-6" />
 
-  <div class="flex flex-col gap-6 lg:flex-row">
+  <!-- items-start: each column keeps its own height instead of stretching to the taller one -->
+  <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
     <!-- On mobile the board moves below the side panel once the game is over (wireframe 07). -->
     <DepartureBoard class="lg:w-[61%]" :class="game.isOver ? 'order-last lg:order-none' : ''" />
 
